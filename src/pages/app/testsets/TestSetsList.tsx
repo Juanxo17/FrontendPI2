@@ -86,7 +86,9 @@ export default function TestSetsList() {
             </thead>
             <tbody>
               {sets.map(s => {
-                const agentName = s.agentName ?? agentsById.get(s.agentId) ?? '—';
+                const tempAgent = s.agentId;
+                const agentName = typeof tempAgent === "object" ? (tempAgent as any).name : (s.agentName ?? agentsById.get(s.agentId) ?? "�");
+                const creator = typeof s.createdBy === "object" ? ((s.createdBy as any).name || (s.createdBy as any).email) : s.createdBy;
                 return (
                   <tr key={s.id} onClick={() => navigate(`/app/test-sets/${s.id}`, { state: { testSet: s } })}>
                     <td>
@@ -109,7 +111,7 @@ export default function TestSetsList() {
                     </td>
                     <td>{s.passRate !== undefined ? <Pct value={s.passRate} /> : <span className="muted">—</span>}</td>
                     <td className="muted">{s.lastRun ?? '—'}</td>
-                    <td>{s.createdBy ?? '—'}</td>
+                    <td>{creator ?? "�"}</td>
                     <td>
                       <button className="icon-btn" onClick={e => { e.stopPropagation(); setEditor({ open: true, testSet: s }); }}>
                         <Icons.More size={14} />

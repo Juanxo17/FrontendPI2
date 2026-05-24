@@ -35,7 +35,7 @@ function assertConfigured(): string {
       'Cópialas desde Firebase Console → Project settings → tu app web.',
     );
   }
-  return API_KEY;
+  return API_KEY as string;
 }
 
 async function call<T>(url: string, body: unknown): Promise<T> {

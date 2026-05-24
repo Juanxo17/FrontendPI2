@@ -13,7 +13,16 @@ export default function Metrics() {
   const { showToast } = useApp();
   const [editor, setEditor] = useState<{ open: boolean; metric: Metric | null }>({ open: false, metric: null });
   const { data, loading, error, refetch } = useApiData(
-    () => metricsApi.list({ limit: 100 }),
+    async () => {
+      try {
+        return await metricsApi.list({ limit: 100 });
+      } catch (e) {
+        if (e && typeof e === 'object' && 'status' in e && e.status === 404) {
+          return { message: 'no metrics', data: [], pagination: { total: 0, page: 1, limit: 100, totalPages: 0 } };
+        }
+        throw e;
+      }
+    },
     [],
   );
 

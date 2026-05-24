@@ -18,7 +18,16 @@ export default function Dashboard() {
     [],
   );
   const { data: metricsRes, loading: lm, error: em, refetch: rm } = useApiData(
-    () => metricsApi.list({ limit: 20 }),
+    async () => {
+      try {
+        return await metricsApi.list({ limit: 20 });
+      } catch (e) {
+        if (e instanceof ApiError && e.status === 404) {
+          return { message: 'no metrics', data: [], pagination: { total: 0, page: 1, limit: 20, totalPages: 0 } };
+        }
+        throw e;
+      }
+    },
     [],
   );
   const { data: runsRes } = useApiData(
@@ -212,11 +221,11 @@ export default function Dashboard() {
                     </span>
                   </td>
                   <td>
-                    <div style={{ fontWeight: 500 }}>{r.testSet}</div>
+                    <div style={{ fontWeight: 500 }}>{typeof r.testSet === `object` ? (r.testSet as any).name : r.testSet}</div>
                     <div className="id">{r.id}</div>
                   </td>
                   <td>
-                    <div>{r.agent}</div>
+                    <div>{typeof r.agent === `object` ? (r.agent as any).name : r.agent}</div>
                     <div className="muted mono" style={{ fontSize: 11 }}>v{r.agentVersion}</div>
                   </td>
                   <td>

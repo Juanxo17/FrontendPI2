@@ -70,9 +70,9 @@ export default function RunDetail() {
             </span>
           </div>
           <p className="page-sub">
-            <strong style={{ color: 'var(--ink-2)' }}>{run.testSet}</strong>
-            {' · '}{run.agent} <span className="mono" style={{ fontSize: 12 }}>v{run.agentVersion}</span>
-            {' · '}iniciada {run.started} por {run.triggeredBy}
+            <strong style={{ color: 'var(--ink-2)' }}>{typeof run.testSet === `object` ? (run.testSet as any).name : run.testSet}</strong>
+            {' · '}{typeof run.agent === `object` ? (run.agent as any).name : run.agent} <span className="mono" style={{ fontSize: 12 }}>v{run.agentVersion}</span>
+            {' · '}iniciada {run.started} por {typeof run.triggeredBy === `object` ? ((run.triggeredBy as any).name || (run.triggeredBy as any).email) : run.triggeredBy}
           </p>
         </div>
         <div className="page-actions">

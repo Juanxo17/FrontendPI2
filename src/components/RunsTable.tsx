@@ -28,9 +28,9 @@ export function RunsTable({ runs }: Props) {
           {runs.map(r => (
             <tr key={r.id} onClick={() => navigate(`/app/runs/${r.id}`, { state: { run: r } })}>
               <td className="mono" style={{ fontSize: 12 }}>{r.id}</td>
-              <td><div style={{ fontWeight: 500 }}>{r.testSet}</div></td>
+              <td><div style={{ fontWeight: 500 }}>{typeof r.testSet === `object` ? (r.testSet as any).name : r.testSet}</div></td>
               <td>
-                <div>{r.agent}</div>
+                <div>{typeof r.agent === `object` ? (r.agent as any).name : r.agent}</div>
                 <div className="muted mono" style={{ fontSize: 11 }}>v{r.agentVersion}</div>
               </td>
               <td>
@@ -43,7 +43,7 @@ export function RunsTable({ runs }: Props) {
               <td><Pct value={r.passRate} /></td>
               <td className="mono muted" style={{ fontSize: 12 }}>{r.duration}</td>
               <td className="muted">{r.started}</td>
-              <td className="muted">{r.triggeredBy}</td>
+              <td className="muted">{typeof r.triggeredBy === 'object' ? ((r.triggeredBy as any).name || (r.triggeredBy as any).email) : r.triggeredBy}</td>
               <td><button className="icon-btn" onClick={e => e.stopPropagation()}><Icons.More size={14} /></button></td>
             </tr>
           ))}
