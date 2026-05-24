@@ -44,12 +44,12 @@ export default function TestSetDetail() {
           <h1 className="page-title">{testSet.name}</h1>
           <p className="page-sub">{testSet.description}</p>
           <div className="row" style={{ marginTop: 10, gap: 18, fontSize: 12.5, color: 'var(--ink-3)' }}>
-            <span><span className="muted">Agente:</span> <strong style={{ color: 'var(--ink-2)', fontWeight: 500 }}>{testSet.agentName ?? testSet.agentId}</strong></span>
+            <span><span className="muted">Agente:</span> <strong style={{ color: 'var(--ink-2)', fontWeight: 500 }}>{testSet.agentName ?? (typeof testSet.agentId === 'object' ? (testSet.agentId as any).name : testSet.agentId)}</strong></span>
             <span>·</span>
             <span><span className="muted">ID</span> <code style={{ fontSize: 11 }}>{testSet.id}</code></span>
             {testSet.createdBy && <>
               <span>·</span>
-              <span>Creado por <strong style={{ color: 'var(--ink-2)', fontWeight: 500 }}>{testSet.createdBy}</strong></span>
+              <span>Creado por <strong style={{ color: 'var(--ink-2)', fontWeight: 500 }}>{typeof testSet.createdBy === 'object' ? ((testSet.createdBy as any).name || (testSet.createdBy as any).email) : testSet.createdBy}</strong></span>
             </>}
           </div>
         </div>
